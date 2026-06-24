@@ -1,0 +1,30 @@
+apps:
+  - name: backend
+    image:
+      repository: public-purse-backend
+      tag: "0.1.0"
+      pullPolicy: IfNotPresent
+    port: 8080
+    replicaCount: 1
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+
+  - name: frontend
+    image:
+      repository: public-purse-frontend
+      tag: "0.1.0"
+      pullPolicy: IfNotPresent
+    port: 80
+    replicaCount: 1
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 128Mi
